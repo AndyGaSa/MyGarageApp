@@ -4,7 +4,7 @@ import { removeFavorite } from "@/redux/states";
 import { AppStore } from "@/redux/store";
 import { Delete } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
-import { DataGrid, GridRenderCellParams } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -25,10 +25,9 @@ const FavoriteTable: React.FC<FavoriteTableInterface> = () => {
   };
 
   /* Defining the columns of the table. */
-  const colums = [
+  const colums: GridColDef<Car>[] = [
     {
       field: "actions",
-      type: "actions",
       sortable: false,
       headerName: "",
       width: 50,
@@ -80,10 +79,10 @@ const FavoriteTable: React.FC<FavoriteTableInterface> = () => {
       rows={stateFavorites}
       columns={colums}
       disableColumnSelector
-      disableSelectionOnClick
+      disableRowSelectionOnClick
       autoHeight
-      pageSize={pageSize}
-      rowsPerPageOptions={[pageSize]}
+      initialState={{ pagination: { paginationModel: { pageSize } } }}
+      pageSizeOptions={[pageSize]}
       getRowId={(row: any) => row.id}
     />
   );

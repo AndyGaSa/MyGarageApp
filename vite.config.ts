@@ -11,6 +11,6 @@ export default defineConfig({
     environment: "jsdom",
   },
   resolve: {
-    alias: [{ find: "@", replacement: path.resolve(__dirname, "src") }],
+    alias: [{ find: "@", replacement: path.resolve(import.meta.dirname, "src") }],
   },
 });

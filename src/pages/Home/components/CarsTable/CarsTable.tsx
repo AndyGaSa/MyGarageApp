@@ -3,7 +3,7 @@ import { addFavorite } from "@/redux/states";
 import { AppStore } from "@/redux/store";
 import { Checkbox } from "@mui/material";
 import LinearProgress from "@mui/material/LinearProgress";
-import { DataGrid, GridRenderCellParams } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 export interface CarsTableInterface {}
@@ -29,7 +29,7 @@ const CarsTable: React.FC<CarsTableInterface> = () => {
   };
 
   /* Defining the columns of the table. */
-  const columns = [
+  const columns: GridColDef<Car>[] = [
     {
       field: "name",
       headerName: "Name",
@@ -53,7 +53,6 @@ const CarsTable: React.FC<CarsTableInterface> = () => {
     },
     {
       field: "actions",
-      type: "actions",
       sortable: false,
       headerName: "Fav",
       minWidth: 50,
@@ -80,15 +79,15 @@ const CarsTable: React.FC<CarsTableInterface> = () => {
   /* Rendering the table. */
   return (
     <DataGrid
-      components={{
-        NoRowsOverlay: LinearProgress,
+      slots={{
+        noRowsOverlay: () => <LinearProgress />,
       }}
       disableColumnSelector
-      disableSelectionOnClick
+      disableRowSelectionOnClick
       autoHeight
       getRowId={(row: any) => row.id}
-      pageSize={pageSize}
-      rowsPerPageOptions={[pageSize]}
+      initialState={{ pagination: { paginationModel: { pageSize } } }}
+      pageSizeOptions={[pageSize]}
       rows={stateCars}
       columns={columns}
       sx={{
