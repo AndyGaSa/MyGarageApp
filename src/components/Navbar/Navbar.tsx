@@ -26,16 +26,30 @@ const Navbar: React.FC<NavbarInterface> = () => {
         <FavoriteTable />
       </CustomDialog>
       <AppBar position="fixed" color="default">
-        <Toolbar>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+        <Toolbar sx={{ gap: 1, paddingX: { xs: 1.5, sm: 3 } }}>
+          <Typography
+            variant="h6"
+            component="div"
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              fontSize: { xs: 15, sm: 20 },
+              lineHeight: 1.25,
+              textAlign: { xs: "left", sm: "center" },
+            }}
+          >
             Seat Code x Andy Garcia - Garage App
           </Typography>
           <Button
             color="secondary"
             aria-label="favorites"
-            component="label"
             onClick={handleClick}
             endIcon={<FavoriteIcon />}
+            sx={{
+              flexShrink: 0,
+              fontSize: { xs: 13, sm: 14 },
+              paddingX: { xs: 1, sm: 2 },
+            }}
           >
             Favorites
           </Button>

@@ -11,7 +11,6 @@ import {
   Box,
   Button,
   Container,
-  CssBaseline,
   TextField,
   Typography,
 } from "@mui/material";
@@ -34,12 +33,12 @@ const validationSchema = yup.object({
     .required("Category is required"),
   company: yup
     .string()
-    .min(3, "Category should be of minimum 3 characters length")
-    .required("Category is required"),
+    .min(3, "Company should be of minimum 3 characters length")
+    .required("Company is required"),
 });
 
 const StyledBox = styled(Box)`
-  margin-top: 50px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,9 +55,19 @@ const CreateForm: React.FC<CreateFormInterface> = () => {
    * @param {Car} car - Car - this is the car object that is passed in from the CarForm component.
    */
   const handleChange = (car: Car) => {
-    car.id = stateCars?.length + 1;
-    const newCarsList = [...stateCars, car];
-    dispatch(addCars(newCarsList));
+    /* API ids arrive as strings; derive the next id from the maximum so a
+       new car never collides with an existing row id. */
+    const maxId = stateCars.reduce(
+      (max, c) => Math.max(max, Number(c.id) || 0),
+      0
+    );
+    const newCar: Car = {
+      id: maxId + 1,
+      name: car.name.trim(),
+      category: car.category.trim(),
+      company: car.company?.trim(),
+    };
+    dispatch(addCars([...stateCars, newCar]));
   };
 
   /* A hook that is used to handle form state and validation. */
@@ -69,14 +78,26 @@ const CreateForm: React.FC<CreateFormInterface> = () => {
       company: "",
     },
     validationSchema: validationSchema,
-    onSubmit: handleChange,
+    onSubmit: (values, { resetForm }) => {
+      handleChange(values);
+      resetForm();
+    },
   });
 
   /* It's a React component that is using the Material UI library to create a form. */
   return (
     <ThemeProvider theme={theme}>
-      <Container component="main" maxWidth="xs">
-        <CssBaseline />
+      <Container
+        component="main"
+        maxWidth="xs"
+        sx={{
+          background: "rgba(255, 255, 255, 0.96)",
+          borderRadius: 2,
+          paddingY: 3,
+          marginBottom: 3,
+          width: "100%",
+        }}
+      >
         <StyledBox>
           <Avatar sx={{ bgcolor: "secondary.main" }}>
             <CarRentalRoundedIcon />
@@ -106,7 +127,7 @@ const CreateForm: React.FC<CreateFormInterface> = () => {
               id="category"
               name="category"
               label="Category"
-              type="category"
+              type="text"
               value={formik.values.category}
               onChange={formik.handleChange}
               error={formik.touched.category && Boolean(formik.errors.category)}
@@ -118,7 +139,7 @@ const CreateForm: React.FC<CreateFormInterface> = () => {
               id="company"
               name="company"
               label="Company"
-              type="company"
+              type="text"
               value={formik.values.company}
               onChange={formik.handleChange}
               error={formik.touched.company && Boolean(formik.errors.company)}

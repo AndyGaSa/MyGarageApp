@@ -1,7 +1,16 @@
 #root {
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  /* Top padding clears the fixed AppBar so content is never hidden under it. */
+  padding: 88px 12px 32px;
+  box-sizing: border-box;
   text-align: center;
+}
+
+@media (min-width: 600px) {
+  #root {
+    padding: 96px 24px 40px;
+  }
 }
 
 .logo {
