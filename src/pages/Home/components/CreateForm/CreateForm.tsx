@@ -59,7 +59,7 @@ const CreateForm: React.FC<CreateFormInterface> = () => {
        new car never collides with an existing row id. */
     const maxId = stateCars.reduce(
       (max, c) => Math.max(max, Number(c.id) || 0),
-      0
+      0,
     );
     const newCar: Car = {
       id: maxId + 1,

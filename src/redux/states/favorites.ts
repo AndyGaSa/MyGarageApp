@@ -16,7 +16,7 @@ export const favoritesSlice = createSlice({
     },
     removeFavorite: (state, action) => {
       const filteredState = current(state).filter(
-        (c: Car) => c.id !== action.payload.id
+        (c: Car) => c.id !== action.payload.id,
       );
       setLocalStorage(LocalStorageTypes.FAVORITES, filteredState);
       return filteredState;

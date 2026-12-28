@@ -22,10 +22,10 @@ export const CustomDialog = ({ children }: Props) => {
   /* Subscribing to the subject and unsubscribing when the component unmounts. */
   useEffect(() => {
     openSubject$ = dialogOpenSubject$.getSubject.subscribe(() =>
-      handleClickOpen()
+      handleClickOpen(),
     );
     closeSubject$ = dialogCloseSubject$.getSubject.subscribe(() =>
-      handleClose()
+      handleClose(),
     );
     return () => {
       openSubject$.unsubscribe();

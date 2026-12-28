@@ -71,3 +71,14 @@ It correctly bundles React in production mode and optimizes the build for the be
 
 The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
+
+## Tooling (Bun)
+
+Install stays npm (`package-lock.json`); tests/lint/format/check run on Bun:
+
+```bash
+bun run test       # bun test (happy-dom preload in test/setup.ts)
+bun run lint       # oxlint
+bun run check      # tsc --noEmit
+bun run fmt        # oxfmt (fmt:check to verify only)
+```
